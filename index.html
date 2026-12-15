@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sparkbit Apps · Taco Truck Rush</title>
+<meta name="description" content="Sparkbit Apps makes small, fun games for Android. Play Taco Truck Rush: sizzle, stack and serve tacos before the lunch rush gets you!">
+<meta property="og:title" content="Taco Truck Rush by Sparkbit Apps">
+<meta property="og:description" content="Sizzle, stack & serve! Can your taco truck survive the lunch rush?">
+<meta property="og:image" content="img/icon.png">
+<meta name="theme-color" content="#FF8A3D">
+<link rel="icon" href="img/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --orange: #FF8A3D;
+    --orange-dark: #E5631A;
+    --red: #E53935;
+    --green: #2E7D32;
+    --gold: #FFC107;
+    --cream: #FFF4E0;
+    --ink: #2B2118;
+    --night: #263238;
+    --road: #37474F;
+    --play: "Fredoka", "Nunito", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: "Nunito", system-ui, sans-serif;
+    color: var(--ink);
+    background: var(--cream);
+    -webkit-font-smoothing: antialiased;
+  }
+  img { display: block; max-width: 100%; }
+  a { color: inherit; }
+  .wrap { width: min(1120px, 100% - 40px); margin-inline: auto; }
+
+  /* ---------- Header ---------- */
+  header {
+    position: absolute; inset: 0 0 auto 0; z-index: 10;
+    padding: 22px 0;
+  }
+  header .wrap { display: flex; align-items: center; justify-content: space-between; }
+  .brand {
+    display: flex; align-items: center; gap: 10px;
+    font-family: var(--play); font-weight: 700; font-size: 22px;
+    color: #fff; text-decoration: none; letter-spacing: .2px;
+    text-shadow: 0 2px 0 rgba(0,0,0,.12);
+  }
+  .brand svg { width: 34px; height: 34px; filter: drop-shadow(0 2px 0 rgba(0,0,0,.12)); }
+  nav a {
+    color: #fff; text-decoration: none; font-weight: 700; margin-left: 24px;
+    opacity: .92;
+  }
+  nav a:hover { opacity: 1; text-decoration: underline; text-underline-offset: 4px; }
+
+  /* ---------- Hero (sunset, like the game menu) ---------- */
+  .hero {
+    position: relative; overflow: hidden;
+    background: linear-gradient(180deg, #FF7A3A 0%, #FF9840 45%, #FFB548 100%);
+    padding: 130px 0 0;
+    color: #fff;
+  }
+  .sun {
+    position: absolute; width: 520px; height: 520px; border-radius: 50%;
+    right: -60px; top: 60px;
+    background: radial-gradient(circle, #FFF59D 0%, #FFE97A 55%, rgba(255,233,122,0) 72%);
+    opacity: .9;
+  }
+  .hero .wrap {
+    position: relative;
+    display: grid; grid-template-columns: 1.05fr 1fr; gap: 40px; align-items: center;
+  }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(43,33,24,.18); padding: 8px 16px; border-radius: 999px;
+    font-weight: 700; font-size: 14px; letter-spacing: .4px;
+  }
+  .eyebrow .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 4px rgba(255,193,7,.3); }
+  h1 {
+    font-family: var(--play); font-weight: 700;
+    font-size: clamp(48px, 7.5vw, 92px); line-height: .92;
+    margin: 22px 0 20px; letter-spacing: -1px;
+    text-shadow: 0 5px 0 rgba(160,60,10,.28);
+  }
+  h1 .rush { display: block; color: var(--gold); font-size: 1.18em; text-shadow: 0 6px 0 rgba(150,70,0,.35); }
+  .lead { font-size: 20px; line-height: 1.55; max-width: 470px; margin: 0 0 32px; font-weight: 600; }
+  .cta { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 12px;
+    font-family: var(--play); font-weight: 600; font-size: 20px;
+    text-decoration: none; color: #fff;
+    background: var(--green); padding: 16px 28px; border-radius: 18px;
+    box-shadow: 0 6px 0 #1B5E20, 0 14px 28px rgba(27,94,32,.35);
+    transition: transform .12s ease, box-shadow .12s ease;
+  }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 0 #1B5E20, 0 18px 30px rgba(27,94,32,.35); }
+  .btn:active { transform: translateY(4px); box-shadow: 0 2px 0 #1B5E20, 0 6px 14px rgba(27,94,32,.3); }
+  .btn svg { width: 26px; height: 26px; }
+  .btn small { display: block; font-family: "Nunito", sans-serif; font-size: 12px; font-weight: 700; opacity: .85; line-height: 1; }
+  .btn span { line-height: 1.1; }
+  .free { font-weight: 700; opacity: .95; }
+
+  /* phones */
+  .phones { position: relative; height: 600px; }
+  .phone {
+    position: absolute; width: 250px; aspect-ratio: 1080 / 1920;
+    border-radius: 34px; padding: 9px; background: #1d1d1f;
+    box-shadow: 0 30px 60px rgba(90,30,0,.35), inset 0 0 0 2px #3a3a3c;
+  }
+  .phone img { width: 100%; height: 100%; object-fit: cover; border-radius: 26px; }
+  .phone.main { left: 50%; top: 10px; transform: translateX(-50%); z-index: 3; width: 280px; }
+  .phone.left { left: 0; top: 90px; transform: rotate(-8deg); z-index: 2; }
+  .phone.right { right: 0; top: 90px; transform: rotate(8deg); z-index: 1; }
+
+  /* road at the bottom of the hero */
+  .road {
+    position: relative; z-index: 4; height: 70px; margin-top: -40px;
+    background: var(--road);
+    border-top: 8px solid #B0BEC5;
+  }
+  .road::after {
+    content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 6px; transform: translateY(-50%);
+    background: repeating-linear-gradient(90deg, var(--gold) 0 60px, transparent 60px 110px);
+  }
+
+  /* ---------- Features ---------- */
+  section { padding: 96px 0; }
+  .section-head { text-align: center; max-width: 620px; margin: 0 auto 56px; }
+  .section-head h2 {
+    font-family: var(--play); font-weight: 700; font-size: clamp(34px, 4.5vw, 48px);
+    margin: 0 0 12px; color: var(--ink);
+  }
+  .section-head p { font-size: 18px; margin: 0; color: #6B5442; line-height: 1.6; }
+  .features { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
+  .feature {
+    background: #fff; border-radius: 24px; padding: 28px 24px;
+    box-shadow: 0 2px 0 rgba(43,33,24,.06), 0 12px 30px rgba(140,80,20,.08);
+    transition: transform .15s ease;
+  }
+  .feature:hover { transform: translateY(-4px); }
+  .icon {
+    width: 58px; height: 58px; border-radius: 18px;
+    display: grid; place-items: center; margin-bottom: 18px;
+  }
+  .icon svg { width: 30px; height: 30px; }
+  .feature h3 { font-family: var(--play); font-weight: 600; font-size: 22px; margin: 0 0 8px; }
+  .feature p { margin: 0; line-height: 1.6; color: #6B5442; }
+
+  /* ---------- Screens strip ---------- */
+  .screens { background: #fff; }
+  .shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+  .shot { text-align: center; }
+  .shot .phone { position: relative; width: 100%; max-width: 280px; margin: 0 auto 18px; transform: none; box-shadow: 0 24px 44px rgba(43,33,24,.18), inset 0 0 0 2px #3a3a3c; }
+  .shot h3 { font-family: var(--play); font-weight: 600; font-size: 22px; margin: 0 0 6px; }
+  .shot p { margin: 0; color: #6B5442; }
+
+  /* ---------- Final CTA ---------- */
+  .final {
+    background: linear-gradient(135deg, var(--orange-dark), var(--orange));
+    color: #fff; text-align: center; border-radius: 36px;
+    padding: 64px 28px; position: relative; overflow: hidden;
+  }
+  .final::before {
+    content: ""; position: absolute; inset: 0 0 auto 0; height: 34px;
+    background:
+      radial-gradient(circle at 30px 0, var(--red) 30px, transparent 31px) 0 0 / 120px 34px repeat-x,
+      radial-gradient(circle at 90px 0, #fff 30px, transparent 31px) 0 0 / 120px 34px repeat-x;
+  }
+  .final img { width: 112px; height: 112px; border-radius: 26px; margin: 18px auto 22px; box-shadow: 0 12px 26px rgba(0,0,0,.25); }
+  .final h2 { font-family: var(--play); font-weight: 700; font-size: clamp(32px, 4.5vw, 46px); margin: 0 0 10px; }
+  .final p { font-size: 18px; margin: 0 0 30px; font-weight: 600; }
+
+  /* ---------- Footer ---------- */
+  footer { background: var(--night); color: #CFD8DC; padding: 40px 0; margin-top: 96px; }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: center; justify-content: space-between; }
+  footer .brand { font-size: 18px; }
+  footer .brand svg { width: 28px; height: 28px; }
+  footer nav a { color: #CFD8DC; margin-left: 0; margin-right: 24px; font-weight: 600; }
+  footer .copy { font-size: 14px; opacity: .7; }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 960px) {
+    .hero .wrap { grid-template-columns: 1fr; text-align: center; }
+    .lead { margin-inline: auto; }
+    .cta { justify-content: center; }
+    .phones { height: 520px; max-width: 560px; margin: 10px auto 0; width: 100%; }
+    .phone { width: 210px; }
+    .phone.main { width: 240px; }
+    .features { grid-template-columns: repeat(2, 1fr); }
+    .sun { width: 380px; height: 380px; right: -120px; top: 40px; }
+  }
+  @media (max-width: 620px) {
+    header nav { display: none; }
+    .hero { padding-top: 110px; }
+    .phones { height: 440px; }
+    .phone.left, .phone.right { display: none; }
+    .phone.main { width: 220px; }
+    .features { grid-template-columns: 1fr; }
+    .shots { grid-template-columns: 1fr; gap: 48px; }
+    section { padding: 72px 0; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="#">
+      <svg viewBox="0 0 40 40" aria-hidden="true">
+        <rect width="40" height="40" rx="12" fill="#fff"/>
+        <path d="M22.5 6 11 22.5h8.2L16.8 34 29 17.2h-8.4L22.5 6Z" fill="#FF8A3D"/>
+      </svg>
+      Sparkbit Apps
+    </a>
+    <nav>
+      <a href="#game">The game</a>
+      <a href="privacy.html">Privacy</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="sun" aria-hidden="true"></div>
+  <div class="wrap">
+    <div>
+      <span class="eyebrow"><span class="dot"></span> NEW ON GOOGLE PLAY</span>
+      <h1>Taco Truck <span class="rush">RUSH</span></h1>
+      <p class="lead">Sizzle, stack &amp; serve! Grill the meat, build every taco just right and keep the hungry line smiling. Can your truck survive the lunch rush?</p>
+      <div class="cta">
+        <a class="btn" href="https://play.google.com/store/apps/details?id=com.sparkbitapps.tacotruckrush">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M4.2 2.3c-.3.3-.5.8-.5 1.4v16.6c0 .6.2 1.1.5 1.4l9.3-9.7-9.3-9.7Zm10.6 11L17 15.5l-10.7 6.1 8.5-8.3Zm3.6-3.7 2.6 1.5c.8.5.8 1.3 0 1.8l-2.6 1.5-2.4-2.4 2.4-2.4ZM6.3 2.4 17 8.5l-2.2 2.2-8.5-8.3Z"/></svg>
+          <span><small>GET IT ON</small>Google Play</span>
+        </a>
+        <span class="free">Free to play</span>
+      </div>
+    </div>
+
+    <div class="phones" aria-label="Game screenshots">
+      <div class="phone left"><img src="img/menu.png" alt="Taco Truck Rush main menu with the taco truck at sunset"></div>
+      <div class="phone main"><img src="img/gameplay.png" alt="Gameplay: customers waiting at the taco truck counter"></div>
+      <div class="phone right"><img src="img/upgrades.png" alt="Upgrade shop for the taco truck kitchen"></div>
+    </div>
+  </div>
+  <div class="road" aria-hidden="true"></div>
+</div>
+
+<section id="game">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Easy to learn, tricky to master</h2>
+      <p>A fast and tasty cooking game where you run your very own taco truck, one busy day at a time.</p>
+    </div>
+    <div class="features">
+      <div class="feature">
+        <div class="icon" style="background:#FFE7D6">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#E5631A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c1 3.5 5 5.5 5 10a5 5 0 0 1-10 0c0-2.5 1.5-3.8 2.5-5 .3 1.6 1 2.5 2 3 .3-3 .1-5.5.5-8Z"/></svg>
+        </div>
+        <h3>Sizzle, stack &amp; serve</h3>
+        <p>Flip the meat before it burns, add the right toppings and hand it over with a smile.</p>
+      </div>
+      <div class="feature">
+        <div class="icon" style="background:#FFF3C4">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#C99700" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg>
+        </div>
+        <h3>Survive the rush</h3>
+        <p>Lunch rush, dinner rush… serve fast to chain combos and earn bigger tips.</p>
+      </div>
+      <div class="feature">
+        <div class="icon" style="background:#DFF2E0">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#2E7D32" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5s1.2 1.8 3.5 1.8 3.5-1.8 3.5-1.8M9 9.5h.01M15 9.5h.01"/></svg>
+        </div>
+        <h3>Quirky customers</h3>
+        <p>Some are in a hurry, some take their time, and some are very hard to impress.</p>
+      </div>
+      <div class="feature">
+        <div class="icon" style="background:#FDE0DF">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#E53935" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v14M6 9l6-6 6 6M5 21h14"/></svg>
+        </div>
+        <h3>Upgrade your truck</h3>
+        <p>Unlock new flavors and drinks, then spend your coins on gear that makes you faster.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="screens">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Take a look inside</h2>
+      <p>Bright, cozy and made to be played in short bursts.</p>
+    </div>
+    <div class="shots">
+      <div class="shot">
+        <div class="phone"><img src="img/menu.png" alt="Main menu" loading="lazy"></div>
+        <h3>Open for business</h3>
+        <p>Grab your daily gift and start the day.</p>
+      </div>
+      <div class="shot">
+        <div class="phone"><img src="img/gameplay.png" alt="Gameplay" loading="lazy"></div>
+        <h3>Feed the line</h3>
+        <p>Drag food to your customers before they leave.</p>
+      </div>
+      <div class="shot">
+        <div class="phone"><img src="img/upgrades.png" alt="Upgrade shop" loading="lazy"></div>
+        <h3>Level up the kitchen</h3>
+        <p>More grills, happier customers, bigger tips.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap" style="margin-top:96px">
+  <div class="final">
+    <img src="img/icon.png" alt="Taco Truck Rush app icon">
+    <h2>Fire up the grill!</h2>
+    <p>How long can you keep up with the rush?</p>
+    <a class="btn" href="https://play.google.com/store/apps/details?id=com.sparkbitapps.tacotruckrush">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M4.2 2.3c-.3.3-.5.8-.5 1.4v16.6c0 .6.2 1.1.5 1.4l9.3-9.7-9.3-9.7Zm10.6 11L17 15.5l-10.7 6.1 8.5-8.3Zm3.6-3.7 2.6 1.5c.8.5.8 1.3 0 1.8l-2.6 1.5-2.4-2.4 2.4-2.4ZM6.3 2.4 17 8.5l-2.2 2.2-8.5-8.3Z"/></svg>
+      <span><small>GET IT ON</small>Google Play</span>
+    </a>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="#">
+      <svg viewBox="0 0 40 40" aria-hidden="true">
+        <rect width="40" height="40" rx="12" fill="#FF8A3D"/>
+        <path d="M22.5 6 11 22.5h8.2L16.8 34 29 17.2h-8.4L22.5 6Z" fill="#fff"/>
+      </svg>
+      Sparkbit Apps
+    </a>
+    <nav>
+      <a href="privacy.html">Privacy policy</a>
+      <a href="https://play.google.com/store/apps/details?id=com.sparkbitapps.tacotruckrush">Google Play</a>
+    </nav>
+    <div class="copy">© 2026 Sparkbit Apps</div>
+  </div>
+</footer>
+
+</body>
+</html>
