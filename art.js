@@ -361,6 +361,77 @@
     for (let x = w * 0.02; x < w; x += w * 0.09) line(C('#FFD54F'), x, rt + (h - rt) * 0.55, x + w * 0.04, rt + (h - rt) * 0.55, h * 0.022, true);
     const th = h * 0.56; g.save(); g.translate(w * 0.05, h * 0.99 - th); truck(th * 1.6, th); g.restore();
   }
+  function beachUmbrella(w, h, bx) { // stands in the sand at bx, leaning a little to the right
+    const R = h * 0.174, H = R * 0.86, by = h * 0.92, hub = by - h * 0.47;
+    oval(alpha(BLACK, 0.13), bx - R * 0.55, by - h * 0.03, R * 1.7, h * 0.06);
+    g.save(); g.translate(bx, by); g.rotate(rad(9)); g.translate(-bx, -by);
+    // wooden pole
+    const pw = h * 0.024;
+    rect(C('#B07B4A'), bx - pw / 2, hub - H * 0.5, pw, by - hub + H * 0.5);
+    rect(C('#D9A871'), bx - pw / 2, hub - H * 0.5, pw * 0.4, by - hub + H * 0.5);
+    // canopy: 5 panels from the top to the rim, each with a scalloped edge
+    const pt = i => { const t = rad(-90 + 36 * i); return [bx + R * Math.sin(t), hub + R * 0.2 * Math.cos(t)]; };
+    const side = p => [bx + (p[0] - bx) * 0.92, hub - H * 0.86];
+    const top = [bx, hub - H];
+    const panel = i => {
+      const a = pt(i), b = pt(i + 1), ca = side(a), cb = side(b);
+      g.beginPath(); g.moveTo(...top); g.quadraticCurveTo(...ca, ...a);
+      g.quadraticCurveTo((a[0] + b[0]) / 2, (a[1] + b[1]) / 2 - R * 0.1, ...b); g.quadraticCurveTo(...cb, ...top); g.closePath();
+    };
+    const red = ['#F4574F', '#EF4A43', '#E53935', '#D9322E', '#C62828'], white = ['#FFFFFF', '#FFFFFF', '#FFFDF7', '#F3EADB', '#E9DDCB'];
+    for (let i = 0; i < 5; i++) { panel(i); paint(C((i % 2 ? white : red)[i])); }
+    for (let i = 0; i < 5; i++) { panel(i); paint(vgrad([alpha(BLACK, 0), alpha(BLACK, 0), alpha(BLACK, 0.16)], hub - H, hub + R * 0.2)); }
+    // soft shine on the left, wooden tip
+    g.beginPath(); g.moveTo(bx - R * 0.62, hub - H * 0.34); g.quadraticCurveTo(bx - R * 0.52, hub - H * 0.68, bx - R * 0.26, hub - H * 0.82); paint(alpha(WHITE, 0.5), h * 0.014, true);
+    rr(C('#B07B4A'), bx - pw * 0.4, hub - H - h * 0.018, pw * 0.8, h * 0.026, pw * 0.4);
+    g.restore();
+    // sand heaped around the pole
+    oval(C('#EDBB66'), bx - h * 0.05, by - h * 0.018, h * 0.1, h * 0.036);
+    oval(C('#FAD692'), bx - h * 0.04, by - h * 0.02, h * 0.07, h * 0.02);
+  }
+  function palmTree(w, h) {
+    const bx = w * 0.86, by = h * 0.93, tx = w * 0.82, ty = h * 0.23, cx = w * 0.86 + h * 0.035, cy = h * 0.55;
+    const q = (t, a, b, c) => (1 - t) * (1 - t) * a + 2 * (1 - t) * t * b + t * t * c;
+    oval(alpha(BLACK, 0.13), bx - h * 0.13, by - h * 0.03, h * 0.24, h * 0.055);
+    // trunk: ringed segments, wide in the sand and thin at the top, each flared a little at its upper edge
+    const N = 13, half = t => h * (0.017 + 0.013 * (1 - t) * (1 - t));
+    for (let i = 0; i < N; i++) {
+      const a = i / N, b = (i + 1) / N, ax = q(a, bx, cx, tx), ay = q(a, by, cy, ty), ex = q(b, bx, cx, tx), ey = q(b, by, cy, ty), wa = half(a) * 0.86, wb = half(b) * 1.14;
+      shape(C(i % 2 ? '#A97C50' : '#9C7046'), [[ax - wa, ay], [ex - wb, ey], [ex + wb, ey], [ax + wa, ay]]);
+      shape(alpha(BLACK, 0.16), [[ax + wa * 0.25, ay], [ex + wb * 0.25, ey], [ex + wb, ey], [ax + wa, ay]]);
+      line(alpha(C('#5D4037'), 0.55), ex - wb, ey, ex + wb, ey, h * 0.005);
+    }
+    // a leaf: curved rib with pointed leaflets on both sides
+    const leaf = (kx, ky, ex, ey, half, color) => {
+      const X = t => q(t, tx, tx + h * kx, tx + h * ex), Y = t => q(t, ty, ty + h * ky, ty + h * ey);
+      const at = (t, side, out) => {
+        const d = 0.02, dx = X(t + d) - X(t - d), dy = Y(t + d) - Y(t - d), l = Math.hypot(dx, dy) || 1, o = h * half * out * side;
+        return [X(t) - dy / l * o, Y(t) + dx / l * o];
+      };
+      const n = 10, fat = t => Math.sin(Math.PI * Math.min(1, 0.12 + 0.88 * t)) * 0.75 + 0.25, pts = [[tx, ty]];
+      for (let i = 0; i < n; i++) { const t = i / n; pts.push(at(t + 0.03, 1, fat(t) * 0.62), at(t + 1.25 / n, 1, fat(t))); }
+      pts.push([X(1.04), Y(1.04)]);
+      for (let i = n - 1; i >= 0; i--) { const t = i / n; pts.push(at(t + 1.25 / n, -1, fat(t)), at(t + 0.03, -1, fat(t) * 0.62)); }
+      shape(C(color), pts);
+      g.beginPath(); g.moveTo(tx, ty); g.quadraticCurveTo(tx + h * kx, ty + h * ky, X(0.97), Y(0.97)); paint(alpha(C('#C5E1A5'), 0.75), h * 0.006, true);
+    };
+    leaf(-0.04, -0.14, -0.14, -0.17, 0.034, '#256B2A');
+    leaf(0.05, -0.14, 0.14, -0.16, 0.034, '#256B2A');
+    leaf(-0.14, -0.16, -0.27, -0.01, 0.04, '#2E7D32');
+    leaf(0.13, -0.15, 0.24, 0, 0.04, '#2E7D32');
+    leaf(-0.13, -0.06, -0.2, 0.14, 0.038, '#43A047');
+    leaf(0.12, -0.05, 0.18, 0.15, 0.038, '#3B9440');
+    // coconuts
+    for (const [x, y] of [[-0.024, 0.03], [0.026, 0.032], [0.002, 0.048]]) {
+      circ(C('#5D4037'), h * 0.027, tx + h * x, ty + h * y);
+      circ(alpha(C('#A1887F'), 0.8), h * 0.009, tx + h * (x - 0.009), ty + h * (y - 0.009));
+    }
+    leaf(-0.03, -0.07, -0.08, 0.02, 0.026, '#58B65C');
+    leaf(0.03, -0.07, 0.085, 0.02, 0.026, '#4CAF50');
+    // sand heaped around the trunk
+    oval(C('#EDBB66'), bx - h * 0.062, by - h * 0.018, h * 0.124, h * 0.038);
+    oval(C('#FAD692'), bx - h * 0.05, by - h * 0.02, h * 0.085, h * 0.021);
+  }
   function beach(w, h) {
     const sea = h * 0.46;
     rect(vgrad([C('#29B6F6'), C('#B3E5FC')], 0, sea), 0, 0, w, h);
@@ -374,17 +445,8 @@
     for (let i = 0; i < 9; i++) arc(alpha(WHITE, 0.6), 200, 140, q() * w, sea + h * (0.05 + q() * 0.16), w * 0.05, h * 0.05, h * 0.012);
     const shore = d => [[0, h * 0.74 + d], [w * 0.25, h * 0.66 + d, w * 0.5, h * 0.76 + d, w * 0.75, h * 0.68 + d], [w * 0.9, h * 0.64 + d, w, h * 0.7 + d], [w, h], [0, h]];
     shape(alpha(WHITE, 0.8), shore(-h * 0.03)); shape(vgrad([C('#FFECB3'), C('#F5C26B')], h * 0.64, h), shore(0));
-    const ux = w * 0.56, uy = h * 0.48, uw = w * 0.17, uh = h * 0.3;
-    oval(alpha(BLACK, 0.12), ux - uw * 0.45, h * 0.88, uw * 0.9, h * 0.07); line(C('#ECEFF1'), ux + w * 0.012, h * 0.92, ux, uy, h * 0.025);
-    for (let k = 0; k < 6; k++) arc(k % 2 ? WHITE : C('#E53935'), 180 + k * 30, 30, ux - uw / 2, uy - uh / 2, uw, uh);
-    circ(C('#E53935'), h * 0.02, ux, uy - uh / 2);
-    const bx = w * 0.86, by = h * 0.92, tx = w * 0.82, ty = h * 0.22;
-    shape(C('#8D6E63'), [[bx - w * 0.016, by], [w * 0.88, h * 0.55, tx - w * 0.008, ty], [tx + w * 0.008, ty], [w * 0.9, h * 0.55, bx + w * 0.016, by]]);
-    for (const d of [-1, 1]) for (let k = 0; k < 2; k++) {
-      const ex = tx + d * w * (0.09 + 0.03 * k), ey = ty + h * (0.06 + 0.14 * k), qx = tx + d * w * 0.06, qy = ty - h * (0.12 - 0.08 * k);
-      shape(k ? C('#2E7D32') : C('#43A047'), [[tx, ty], [qx, qy, ex, ey], [qx, qy + h * 0.1, tx, ty]]);
-    }
-    circ(C('#6D4C41'), h * 0.03, tx - w * 0.006, ty + h * 0.04); circ(C('#6D4C41'), h * 0.03, tx + w * 0.01, ty + h * 0.05);
+    beachUmbrella(w, h, w * 0.56);
+    palmTree(w, h);
   }
 
   // ---------- put them on the page ----------
