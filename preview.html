@@ -110,7 +110,7 @@
   /* phones */
   .phones { position: relative; height: 600px; }
   .phone {
-    position: absolute; width: 250px; aspect-ratio: 1080 / 1920;
+    position: absolute; width: 250px; box-sizing: border-box; aspect-ratio: 941 / 1896;
     border-radius: 34px; padding: 9px; background: #1d1d1f;
     box-shadow: 0 30px 60px rgba(90,30,0,.35), inset 0 0 0 2px #3a3a3c;
   }
@@ -321,12 +321,12 @@
   @media (max-width: 620px) {
     header nav { display: none; }
     .hero { padding-top: 110px; }
-    .phones { height: 440px; }
+    .phones { height: 500px; }
     .phone.left, .phone.right { display: none; }
     .phone.main { width: 220px; }
     .features { grid-template-columns: 1fr; }
     section { padding: 44px 0 48px; }
-    .phones { height: 440px; }
+    .phones { height: 500px; }
     .crowd { gap: 14px; }
     .person .stage { height: 210px; padding-top: 40px; }
     .person .say { font-size: 13px; padding: 7px 10px; }
@@ -378,9 +378,9 @@
     </div>
 
     <div class="phones" aria-label="Game screenshots">
-      <div class="phone left"><img src="img/menu.png" alt="Taco Truck Rush main menu with the taco truck at sunset"></div>
-      <div class="phone main"><img src="img/gameplay.png" alt="Gameplay: customers waiting at the taco truck counter"></div>
-      <div class="phone right"><img src="img/upgrades.png" alt="Upgrade shop for the taco truck kitchen"></div>
+      <div class="phone left"><img src="img/menu.jpg" alt="Taco Truck Rush main menu with the taco truck at sunset"></div>
+      <div class="phone main"><img src="img/gameplay.jpg" alt="Gameplay: customers waiting at the taco truck counter"></div>
+      <div class="phone right"><img src="img/trophies.jpg" alt="Trophies to collect in Taco Truck Rush"></div>
     </div>
   </div>
   <div class="truck" aria-hidden="true">
