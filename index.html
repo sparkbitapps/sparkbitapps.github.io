@@ -275,6 +275,13 @@
     100% { opacity: 0; transform: translateY(-40px) scale(.7); }
   }
 
+  @keyframes serve-phone {
+    0% { opacity: 0; transform: translateY(14px) scale(.6); }
+    25% { opacity: 1; transform: translateY(-3px) scale(1.08); }
+    70% { opacity: 1; transform: translateY(-2px) scale(1); }
+    100% { opacity: 0; transform: translateY(-8px) scale(.7); }
+  }
+
   /* ---------- Story & places ---------- */
   .tale { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
   .chef-row { display: flex; align-items: flex-end; justify-content: center; }
@@ -331,6 +338,9 @@
     .crowd { gap: 14px; }
     .person .stage { height: 210px; padding-top: 40px; }
     .person .say { font-size: 13px; padding: 7px 10px; }
+    /* a smaller taco that stays under the chin, so it never covers the face */
+    .person .taco { width: 58px; height: 43px; margin-left: -29px; }
+    .person.served .taco { animation-name: serve-phone; }
     .person strong { font-size: 19px; }
     .person .about { padding: 0 12px; font-size: 15px; }
     #chef { width: 220px; height: 231px; }
